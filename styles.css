@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg-color: #030308;
+  --panel-bg: rgba(10, 10, 20, 0.4);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Neon Accents */
+  --neon-cyan: #00f0ff;
+  --neon-blue: #3b82f6;
+  --neon-purple: #8b5cf6;
+  --neon-magenta: #ec4899;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: #f3f4f6;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Background Cyber Grid & Ambient Glows */
+.bg-ambient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+    var(--bg-color);
+}
+
+.bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center center;
+  mask-image: radial-gradient(circle at 50% 50%, black 40%, rgba(0, 0, 0, 0.1) 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.5);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Glowing Border on Hover Effect */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.03) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.1), transparent 50%, rgba(255, 255, 255, 0.05));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glow-card-cyan:hover::after {
+  background: linear-gradient(135deg, var(--neon-cyan), transparent, var(--neon-blue));
+}
+
+.glow-card-purple:hover::after {
+  background: linear-gradient(135deg, var(--neon-purple), transparent, var(--neon-magenta));
+}
+
+/* Physics Canvas Container */
+#physics-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through container but handles skill items via JS */
+  overflow: hidden;
+  z-index: 1;
+}
+
+#physics-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.15; /* Subtly show physics outlines if debug drawing is on, but we hide it mostly */
+}
+
+/* Interactive Floating Skill Pills */
+.skill-pill {
+  position: absolute;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  transform-origin: center center;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  background: rgba(8, 8, 16, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  cursor: grab;
+}
+
+.skill-pill:active {
+  cursor: grabbing;
+}
+
+/* Neon Glow Themes for Skill Pills */
+.pill-cyan {
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.1);
+  color: #cffafe;
+}
+.pill-cyan:hover {
+  border-color: #06b6d4;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+  background: rgba(6, 182, 212, 0.15);
+}
+
+.pill-blue {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+  color: #dbeafe;
+}
+.pill-blue:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.pill-purple {
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+  color: #f5f3ff;
+}
+.pill-purple:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.pill-magenta {
+  border-color: rgba(236, 72, 153, 0.3);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.1);
+  color: #fce7f3;
+}
+.pill-magenta:hover {
+  border-color: #ec4899;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+  background: rgba(236, 72, 153, 0.15);
+}
+
+.pill-yellow {
+  border-color: rgba(234, 179, 8, 0.3);
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.1);
+  color: #fef9c3;
+}
+.pill-yellow:hover {
+  border-color: #eab308;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+  background: rgba(234, 179, 8, 0.15);
+}
+
+.pill-green {
+  border-color: rgba(34, 197, 94, 0.3);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
+  color: #dcfce7;
+}
+.pill-green:hover {
+  border-color: #22c55e;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.15);
+}
+
+/* Neon Glow Text and Shadows */
+.glow-text-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+.glow-text-purple {
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030308;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Timeline Custom Lines */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-blue), var(--neon-purple), transparent);
+}
+
+/* Custom Cursor Glow */
+.cursor-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, rgba(6, 182, 212, 0.04) 50%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  transition: width 0.3s ease, height 0.3s ease;
+  will-change: left, top;
+}
+
+/* Typing Caret Animation */
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.25em;
+  background-color: var(--neon-cyan);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 0.75s step-end infinite;
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+@keyframes blink {
+  from, to { background-color: transparent }
+  50% { background-color: var(--neon-cyan); }
+}
+
+/* Floating Animations */
+.float-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Glitch Typography Effect */
+.glitch {
+  position: relative;
+  color: #fff;
+}
+
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--neon-cyan);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--neon-purple);
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(15px, 9999px, 66px, 0); }
+  10% { clip: rect(34px, 9999px, 55px, 0); }
+  20% { clip: rect(82px, 9999px, 5px, 0); }
+  30% { clip: rect(41px, 9999px, 78px, 0); }
+  40% { clip: rect(66px, 9999px, 92px, 0); }
+  50% { clip: rect(9px, 9999px, 13px, 0); }
+  60% { clip: rect(72px, 9999px, 29px, 0); }
+  70% { clip: rect(56px, 9999px, 84px, 0); }
+  80% { clip: rect(11px, 9999px, 44px, 0); }
+  90% { clip: rect(98px, 9999px, 60px, 0); }
+  100% { clip: rect(40px, 9999px, 90px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(76px, 9999px, 116px, 0); }
+  11% { clip: rect(4px, 9999px, 91px, 0); }
+  22% { clip: rect(90px, 9999px, 54px, 0); }
+  33% { clip: rect(25px, 9999px, 63px, 0); }
+  44% { clip: rect(52px, 9999px, 8px, 0); }
+  55% { clip: rect(77px, 9999px, 12px, 0); }
+  66% { clip: rect(18px, 9999px, 83px, 0); }
+  77% { clip: rect(61px, 9999px, 100px, 0); }
+  88% { clip: rect(49px, 9999px, 34px, 0); }
+  100% { clip: rect(88px, 9999px, 142px, 0); }
+}
+
+/* Magnetic Button Mechanics styling */
+.btn-magnetic {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.btn-magnetic:hover {
+  transform: scale(1.02);
+}

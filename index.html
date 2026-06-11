@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arun Prasath C | Portfolio</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portfolio of Arun Prasath C - Aspiring Software Developer. Featuring a matter.js zero-gravity interactive physics playground and modern design.">
+  <meta name="keywords" content="Arun Prasath C, Software Developer, Python, Matter.js, Portfolio, Creative Frontend">
+  <meta name="author" content="Arun Prasath C">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              black: '#030308',
+              cyan: '#00f0ff',
+              blue: '#3b82f6',
+              purple: '#8b5cf6',
+              magenta: '#ec4899',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Matter.js Physics Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body class="bg-cyber-black text-gray-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Background Layer -->
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Header Navigation -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-cyber-black/40 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 group">
+        <span class="w-3 h-3 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_8px_#00f0ff]"></span>
+       MY PORTFOLIO
+      </a>
+      
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+        <a href="#" class="hover:text-white transition-colors duration-200">Home</a>
+        <a href="#about" class="hover:text-white transition-colors duration-200">About</a>
+        <a href="#experience" class="hover:text-white transition-colors duration-200">Experience</a>
+        <a href="#projects" class="hover:text-white transition-colors duration-200">Projects</a>
+        <a href="#education" class="hover:text-white transition-colors duration-200">Education</a>
+        <a href="#contact" class="hover:text-white transition-colors duration-200">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden text-gray-400 hover:text-white transition-colors" id="mobile-menu-toggle">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="mobile-nav" class="fixed inset-0 z-40 bg-cyber-black/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 text-xl font-semibold opacity-0 pointer-events-none transition-all duration-300">
+    <a href="#" class="mobile-nav-link text-gray-400 hover:text-white transition-colors">Home</a>
+    <a href="#about" class="mobile-nav-link text-gray-400 hover:text-white transition-colors">About</a>
+    <a href="#experience" class="mobile-nav-link text-gray-400 hover:text-white transition-colors">Experience</a>
+    <a href="#projects" class="mobile-nav-link text-gray-400 hover:text-white transition-colors">Projects</a>
+    <a href="#education" class="mobile-nav-link text-gray-400 hover:text-white transition-colors">Education</a>
+    <a href="#contact" class="mobile-nav-link text-gray-400 hover:text-white transition-colors">Contact</a>
+    <button id="mobile-nav-close" class="absolute top-7 right-6 text-gray-400 hover:text-white">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+  </div>
+
+  <!-- Hero & Physics Arena Section -->
+  <section class="relative min-height-screen pt-32 pb-16 px-6 overflow-hidden flex items-center max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full z-10">
+      
+      <!-- Text Hero Area (Left) -->
+      <div class="lg:col-span-5 flex flex-col justify-center text-left reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/20 bg-cyan-950/20 text-cyan-400 text-xs font-semibold w-fit mb-6 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Welcome to my space
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-4 leading-none">
+          Arun<span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">Prasath C</span>
+        </h1>
+        
+        <!-- Animated Subtitle -->
+        <div class="h-10 mb-6 flex items-center">
+          <h2 class="text-xl md:text-2xl font-medium text-gray-300 tracking-wide" id="typing-title">
+            <span class="caret"></span>
+          </h2>
+        </div>
+        
+        <p class="text-base text-gray-400 mb-8 max-w-lg leading-relaxed">
+          Aspiring Software Developer with a strong foundation in Computer Science. Specialized in building Python tools, real-time vision applications, and responsive frontends. Eager to solve challenging problems and build future-proof software.
+        </p>
+        
+        <!-- Call to Actions -->
+        <div class="flex flex-wrap gap-4">
+          <a href="#contact" class="btn-magnetic px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-lg hover:shadow-cyan-500/20 transition-all border border-cyan-400/20 duration-300">
+            <span class="magnetic-text flex items-center gap-2">Let's Connect <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="#projects" class="btn-magnetic px-8 py-4 rounded-full border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white font-semibold transition-all duration-300">
+            <span class="magnetic-text">View Projects</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Physics Arena Container (Right) -->
+      <div class="lg:col-span-7 h-[500px] md:h-[600px] w-full glass-panel border border-white/5 relative overflow-hidden flex flex-col select-none reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12 delay-200">
+        <!-- Interactive Canvas Background -->
+        <div id="physics-container" class="absolute inset-0">
+          
+          <!-- Skill Pills (These will be grabbed by Matter.js and absolute positioned) -->
+          <div class="skill-pill pill-cyan" data-skill="Python"><i data-lucide="terminal" class="w-4 h-4"></i> Python</div>
+          <div class="skill-pill pill-yellow" data-skill="JavaScript"><i data-lucide="code-2" class="w-4 h-4"></i> JavaScript</div>
+          <div class="skill-pill pill-green" data-skill="MongoDB"><i data-lucide="database" class="w-4 h-4"></i> MongoDB</div>
+          <div class="skill-pill pill-blue" data-skill="MySQL"><i data-lucide="server" class="w-4 h-4"></i> MySQL</div>
+          <div class="skill-pill pill-magenta" data-skill="Git"><i data-lucide="git-branch" class="w-4 h-4"></i> Git</div>
+          <div class="skill-pill pill-purple" data-skill="GitHub">
+            <svg class="w-4 h-4 fill-current mr-1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            GitHub
+          </div>
+          <div class="skill-pill pill-cyan" data-skill="Netlify"><i data-lucide="globe" class="w-4 h-4"></i> Netlify</div>
+          <div class="skill-pill pill-blue" data-skill="Render"><i data-lucide="cloud" class="w-4 h-4"></i> Render</div>
+          <div class="skill-pill pill-purple" data-skill="C"><i data-lucide="cpu" class="w-4 h-4"></i> C</div>
+          <div class="skill-pill pill-blue" data-skill="C++"><i data-lucide="cpu" class="w-4 h-4"></i> C++</div>
+          <div class="skill-pill pill-magenta" data-skill="Java"><i data-lucide="coffee" class="w-4 h-4"></i> Java</div>
+          <div class="skill-pill pill-purple" data-skill="SQL"><i data-lucide="database" class="w-4 h-4"></i> SQL</div>
+          <div class="skill-pill pill-cyan" data-skill="OpenCV"><i data-lucide="eye" class="w-4 h-4"></i> OpenCV</div>
+          <div class="skill-pill pill-yellow" data-skill="HTML"><i data-lucide="file-code" class="w-4 h-4"></i> HTML</div>
+          <div class="skill-pill pill-blue" data-skill="CSS"><i data-lucide="palette" class="w-4 h-4"></i> CSS</div>
+
+        </div>
+
+        <!-- Hint Overlay -->
+        <div class="absolute bottom-6 left-6 pointer-events-none flex items-center gap-2 text-xs font-semibold text-gray-500 tracking-wider uppercase">
+          <i data-lucide="mouse-pointer-click" class="w-4 h-4 animate-bounce text-cyan-400"></i>
+          <span>My Skills</span>
+        </div>
+        
+        <div class="absolute top-6 right-6 pointer-events-none text-xs font-semibold text-cyan-400/60 uppercase tracking-widest">
+          My Skills
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="relative py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-4 reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-6 uppercase tracking-tight">
+          About <br><span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">Myself</span>
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.4)]"></div>
+      </div>
+
+      <div class="lg:col-span-8 glass-panel p-8 md:p-12 border border-white/5 reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12 delay-200">
+        <p class="text-lg text-gray-300 leading-relaxed mb-6">
+          I am a passionate computer science student with a primary focus on software development and data structures. My interest lies in building intelligent systems that can process visual data or optimize network resources, as seen in my project work.
+        </p>
+        <p class="text-gray-400 leading-relaxed">
+          I value clean architecture, test-driven logic, and intuitive user experiences. Continuously learning and experimenting with new APIs, dev systems, and hosting mechanisms. Currently based in Madurai, India, seeking internship opportunities where I can make an immediate impact.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="relative py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center mb-16 reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+      <h2 class="text-3xl md:text-5xl font-black text-white mb-4 uppercase">Work Experience</h2>
+      <p class="text-gray-400 text-sm max-w-md mx-auto">My professional journey and industrial contributions.</p>
+    </div>
+
+    <!-- Timeline Layout -->
+    <div class="relative max-w-3xl mx-auto pl-8 md:pl-0">
+      
+      <!-- Center vertical line (for md and up screens) -->
+      <div class="absolute left-8 md:left-1/2 top-0 h-full w-[2px] timeline-line transform -translate-x-1/2 pointer-events-none"></div>
+
+      <!-- Experience Node 1 -->
+      <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+        
+        <!-- Left Side: Role Card (Empty or spaced) -->
+        <div class="md:text-right hidden md:block">
+          <span class="text-xs font-semibold text-cyan-400 tracking-wider bg-cyan-950/30 border border-cyan-500/20 px-3 py-1 rounded-full uppercase">
+            Dec 2025 - Mar 2026
+          </span>
+          <h3 class="text-lg font-bold text-white mt-3">S3-PRZ Research and Publications</h3>
+          <p class="text-gray-400 text-sm">Madurai, Tamilnadu, IN</p>
+        </div>
+
+        <!-- Node Point Indicator -->
+        <div class="absolute left-0 md:left-1/2 w-6 h-6 rounded-full bg-cyber-black border-2 border-cyan-400 shadow-[0_0_10px_#00f0ff] transform -translate-x-1/2 top-1.5 z-10 flex items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        </div>
+
+        <!-- Right Side: Details Card -->
+        <div class="glass-panel p-6 border border-white/5 glow-card glow-card-cyan relative">
+          <!-- Mobile Date Indicator -->
+          <div class="md:hidden mb-2 text-cyan-400 font-semibold text-xs uppercase">Dec 2025 - Mar 2026</div>
+          
+          <h3 class="text-xl font-bold text-white mb-1">Research & Data Analyst Intern</h3>
+          
+          <div class="md:hidden text-gray-400 text-xs font-medium mb-4">S3-PRZ Research and Publications | Madurai</div>
+
+          <ul class="space-y-3 text-sm text-gray-400 mt-4 list-disc pl-4">
+            <li>Constructed web-based platform to assist researchers in identifying appropriate journals for publication.</li>
+            <li>Developed user-friendly interface to enhance accessibility for researchers.</li>
+          </ul>
+
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span class="text-[10px] font-semibold px-2 py-1 bg-white/5 border border-white/10 rounded-md text-gray-300">Python</span>
+            <span class="text-[10px] font-semibold px-2 py-1 bg-white/5 border border-white/10 rounded-md text-gray-300">HTML/CSS</span>
+            <span class="text-[10px] font-semibold px-2 py-1 bg-white/5 border border-white/10 rounded-md text-gray-300">Data Aggregation</span>
+            <span class="text-[10px] font-semibold px-2 py-1 bg-white/5 border border-white/10 rounded-md text-gray-300">Web Search API</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="relative py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center mb-16 reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+      <h2 class="text-3xl md:text-5xl font-black text-white mb-4 uppercase">Featured Projects</h2>
+      <p class="text-gray-400 text-sm max-w-md mx-auto">Innovative applications and hackathon contributions built to address real-world challenges.</p>
+    </div>
+
+    <!-- Grid Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Project 1 -->
+      <div class="glass-panel p-8 border border-white/5 glow-card glow-card-cyan flex flex-col justify-between reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-cyan-950/30 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+            <i data-lucide="eye" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Object and Image Detection</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            Developed a real-time object detection system using Python and OpenCV as part of an Internal College Hackathon Project. Solves detection latencies through multi-threading.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">Python</span>
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">OpenCV</span>
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">Hackathon</span>
+          </div>
+          <a href="#" class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+            Details & Demos <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="glass-panel p-8 border border-white/5 glow-card glow-card-purple flex flex-col justify-between reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12 delay-150">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-purple-950/30 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
+            <i data-lucide="activity" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Smart Traffic Management</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            Contributed to system design and feature implementation to improve traffic monitoring and reduce congestion. Built as a entry for the prestigious Smart India Hackathon (SIH).
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">Python</span>
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">Smart City</span>
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">SIH</span>
+          </div>
+          <a href="#" class="inline-flex items-center gap-1 text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors">
+            Details & Demos <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="glass-panel p-8 border border-white/5 glow-card glow-card-cyan flex flex-col justify-between reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12 delay-300">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-cyan-950/30 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+            <i data-lucide="search" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Research Journal Finder</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">
+            Developed a web application to help researchers identify suitable journals through efficient search and filtering. Integrated custom indexes and fuzzy sorting.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">JavaScript</span>
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">Web Search</span>
+            <span class="text-xs px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300 font-medium">Bootstrap</span>
+          </div>
+          <a href="#" class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+            Details & Demos <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Education & Certifications Section -->
+  <section id="education" class="relative py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      
+      <!-- Education Column -->
+      <div class="reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-10 flex items-center gap-3">
+          <i data-lucide="graduation-cap" class="text-cyan-400 w-8 h-8"></i> Education
+        </h2>
+        
+        <div class="space-y-8">
+          <!-- College -->
+          <div class="glass-panel p-6 border border-white/5 relative glow-card glow-card-cyan">
+            <span class="text-xs font-semibold text-cyan-400 uppercase tracking-widest">2023 - 2027</span>
+            <h3 class="text-lg font-bold text-white mt-2">K.L.N. College of Engineering</h3>
+            <p class="text-gray-400 text-sm mt-1">Bachelor of Engineering: Computer Science</p>
+            <p class="text-gray-500 text-xs mt-3">Location: Madurai, TN, India</p>
+            <div class="mt-4 inline-flex items-center gap-1 px-3 py-1 rounded bg-cyan-950/20 text-cyan-400 text-xs font-bold border border-cyan-500/10">
+              CGPA: 8.3
+            </div>
+          </div>
+
+          <!-- School -->
+          <div class="glass-panel p-6 border border-white/5 relative glow-card">
+            <span class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Completed April 2023</span>
+            <h3 class="text-lg font-bold text-white mt-2">YWCA Matriculation Higher Secondary School</h3>
+            <p class="text-gray-400 text-sm mt-1">Higher Secondary Certificate (HSC): Computer Science Group</p>
+            <p class="text-gray-500 text-xs mt-3">Location: Madurai, TN, India</p>
+            <div class="mt-4 inline-flex items-center gap-1 px-3 py-1 rounded bg-white/5 text-gray-300 text-xs font-bold border border-white/10">
+              Percentage: 76%
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications Column -->
+      <div class="reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12 delay-200">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-10 flex items-center gap-3">
+          <i data-lucide="award" class="text-purple-400 w-8 h-8"></i> Certifications
+        </h2>
+
+        <div class="space-y-4">
+          <!-- Cert 1 -->
+          <div class="glass-panel p-5 border border-white/5 flex items-center justify-between hover:border-purple-500/20 transition-all duration-300">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-yellow-950/20 border border-yellow-500/20 flex items-center justify-center text-yellow-500">
+                <i data-lucide="terminal" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Python Programming</h3>
+                <p class="text-gray-400 text-xs mt-0.5">GUVI Certification</p>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-gray-500 hover:text-white transition-colors cursor-pointer"></i>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="glass-panel p-5 border border-white/5 flex items-center justify-between hover:border-purple-500/20 transition-all duration-300">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-blue-950/20 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">C, C++, Python with Data Science & Java</h3>
+                <p class="text-gray-400 text-xs mt-0.5">GOGTIS TECHNOLOGIES PVT LTD</p>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-gray-500 hover:text-white transition-colors cursor-pointer"></i>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="glass-panel p-5 border border-white/5 flex items-center justify-between hover:border-purple-500/20 transition-all duration-300">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-purple-950/20 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">SQL (Basic/Intermediate)</h3>
+                <p class="text-gray-400 text-xs mt-0.5">HackerRank Certification</p>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-gray-500 hover:text-white transition-colors cursor-pointer"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="relative py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      
+      <!-- Contact Info -->
+      <div class="lg:col-span-5 reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12">
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-6 uppercase">Get In <br><span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">Touch</span></h2>
+        <p class="text-gray-400 mb-10 max-w-sm">I'm currently looking for new opportunities and collaborations. Drop a line if you want to connect!</p>
+        
+        <div class="space-y-6">
+          <a href="mailto:arunprasathofficial14@gmail.com" class="flex items-center gap-4 group text-gray-300 hover:text-white transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 group-hover:border-cyan-500/40 group-hover:text-cyan-400 transition-all shadow-md">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 font-semibold uppercase">Email</p>
+              <p class="text-sm font-semibold">arunprasathofficial14@gmail.com</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-4 text-gray-300">
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 font-semibold uppercase">Location</p>
+              <p class="text-sm font-semibold">Madurai, Tamil Nadu, India</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media Magnetic Buttons -->
+        <div class="flex gap-4 mt-10">
+          <a href="mailto:arunprasathofficial14@gmail.com" class="btn-magnetic w-12 h-12 rounded-full border border-white/10 hover:border-cyan-400 bg-white/5 flex items-center justify-center text-white hover:text-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all duration-300">
+            <span class="magnetic-text"><i data-lucide="mail" class="w-5 h-5"></i></span>
+          </a>
+          <a href="https://www.linkedin.com/in/arun-prasath-c-107898272" target="_blank" class="btn-magnetic w-12 h-12 rounded-full border border-white/10 hover:border-blue-500 bg-white/5 flex items-center justify-center text-white hover:text-blue-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-300">
+            <span class="magnetic-text">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </span>
+          </a>
+          <a href="https://github.com/ARUN-PRASATH-14" target="_blank" class="btn-magnetic w-12 h-12 rounded-full border border-white/10 hover:border-purple-500 bg-white/5 flex items-center justify-center text-white hover:text-purple-500 hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all duration-300">
+            <span class="magnetic-text">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-7 glass-panel p-8 md:p-10 border border-white/5 reveal-on-scroll transition-all duration-700 ease-out transform opacity-0 translate-y-12 delay-200">
+        <form id="contact-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="name" class="text-xs font-semibold text-gray-500 uppercase mb-2">Name</label>
+              <input type="text" id="name" required class="bg-white/[0.02] border border-white/10 focus:border-cyan-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors duration-200">
+            </div>
+            <div class="flex flex-col">
+              <label for="email" class="text-xs font-semibold text-gray-500 uppercase mb-2">Email</label>
+              <input type="email" id="email" required class="bg-white/[0.02] border border-white/10 focus:border-cyan-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors duration-200">
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <label for="message" class="text-xs font-semibold text-gray-500 uppercase mb-2">Message</label>
+            <textarea id="message" rows="5" required class="bg-white/[0.02] border border-white/10 focus:border-cyan-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors duration-200 resize-none"></textarea>
+          </div>
+          <button type="submit" id="form-submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:scale-[1.01] transition-all duration-300 flex items-center justify-center">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-10 px-6 bg-cyber-black text-center text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 Arun Prasath C. All rights reserved.</p>
+      <p>Made with Matter.js and Glassmorphism design system.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Nav Script toggles -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Navigation logic
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const menuClose = document.getElementById('mobile-nav-close');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileMenu() {
+      mobileNav.classList.remove('opacity-0', 'pointer-events-none');
+      mobileNav.classList.add('opacity-100');
+    }
+
+    function closeMobileMenu() {
+      mobileNav.classList.remove('opacity-100');
+      mobileNav.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    menuToggle.addEventListener('click', openMobileMenu);
+    menuClose.addEventListener('click', closeMobileMenu);
+    mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+  </script>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+
+</body>
+</html>
